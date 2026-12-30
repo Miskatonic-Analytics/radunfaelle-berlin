@@ -1,0 +1,308 @@
+@font-face{font-family:Archivo;src:url(schriften/Archivo-variable-latin.woff2) format('woff2');font-weight:400 800;font-stretch:78% 100%;font-display:swap}
+:root{--nacht:#04192F;--feldfarbe:#0B2540;--heller:#12314F;--linie:#1E4263;--text:#FBF6E9;--leise:#BCCBD7;--mint:#A5DBC6;--warm:#FFF6D8;--ink:#062544;--a:#2F9C84;--b:#6F97DB;--schwer:#D9820F;--kopf:64px;--feld:clamp(320px,36vw,520px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;background:var(--nacht);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{background:var(--nacht);color:var(--leise);font:17px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3{color:var(--text);font-stretch:80%;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--text);font-weight:600;text-decoration-color:var(--mint);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{text-decoration-color:var(--warm)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;touch-action:manipulation}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+::selection{background:var(--mint);color:var(--ink)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+#erkunden:focus,.schritt:focus{outline:none}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mass{position:absolute;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+.breit{max-width:1400px;margin:0 auto;padding:0 max(32px,env(safe-area-inset-right)) 0 max(32px,env(safe-area-inset-left))}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;background:var(--mint);color:var(--ink);border:2px solid var(--mint);font-size:16px;font-weight:700;line-height:1.25;text-decoration:none}
+.knopf:hover{background:var(--warm);border-color:var(--warm)}
+.knopf.still{background:transparent;color:var(--text);border-color:#4B6C8A;font-weight:600}
+.knopf.still:hover{border-color:var(--text);background:var(--heller)}
+.knopf:disabled{opacity:.45}
+.knopf.klein{white-space:nowrap;min-height:40px;padding:5px 14px;font-size:15px}
+.sprunglink{position:absolute;left:12px;top:-80px;z-index:20;background:var(--warm);color:var(--ink);font-weight:700;padding:10px 16px}
+.sprunglink:focus{top:10px}
+
+header,.oben{height:var(--kopf);display:flex;align-items:center;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left));background:var(--nacht);border-bottom:1px solid var(--linie)}
+header{position:sticky;top:0;z-index:10;gap:28px}
+.marke{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;white-space:nowrap}
+.marke b{font-weight:700}
+#kapitel-nav{display:flex;gap:22px;margin-left:auto}
+#kapitel-nav a{font-size:15px;font-weight:500;text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+#kapitel-nav a:hover{border-color:var(--linie)}
+#kapitel-nav a[aria-current]{border-color:var(--mint)}
+
+/* Erzaehlung */
+.erzaehlung{position:relative}
+.buehne-halter{position:sticky;top:0;height:100vh;height:100lvh;margin-top:calc(-1*var(--kopf));overflow:hidden}
+#buehne{display:block;width:100%;height:100%}
+#buehne-legende{position:absolute;right:28px;bottom:24px;font-size:15px;font-weight:500;color:var(--text);text-shadow:0 0 6px var(--nacht),0 0 3px var(--nacht);pointer-events:none}
+#pause{position:absolute;right:24px;top:calc(var(--kopf) + 16px);display:grid;place-items:center;width:44px;height:44px;color:var(--text)}
+#pause svg{opacity:.7}#pause:hover svg,#pause:focus-visible svg{opacity:1}
+/* Am Moritzplatz fuellt der Stadtplan das ganze Bild. Unter Legende und Pausenzeichen blendet er ins Dunkle. */
+#buehne-legende,#pause{isolation:isolate}
+#buehne[data-bild=platz]~#buehne-legende::before,#buehne[data-bild=platz]~#pause::before{content:'';position:absolute;z-index:-1;inset:0;background:var(--nacht);box-shadow:0 0 14px 14px var(--nacht);animation:dunkler .8s}
+#buehne[data-bild=platz]~#pause::before{inset:9px}
+@keyframes dunkler{from{opacity:0}}
+#pause .los,#pause[aria-pressed=true] .halt{display:none}
+#pause[aria-pressed=true] .los{display:block}
+#kapitel{position:relative;margin-top:-100vh;margin-top:-100lvh;pointer-events:none}
+.schritt,#tor{min-height:100vh;display:flex;align-items:center;padding:12vh 28px;padding-left:max(28px,env(safe-area-inset-left))}
+.schritt>div,#tor>*{pointer-events:auto}
+.anfang>div,.auftakt>div{pointer-events:none}
+.anfang{align-items:flex-start;padding-top:max(100px,calc(50vh - 200px))}
+.anfang>div{width:calc(var(--feld) - 20px);color:var(--text)}
+.anfang h1{font-size:clamp(44px,5.9vw,92px);line-height:.94;margin-bottom:24px}
+.anfang p{font-size:19px;line-height:1.5}
+.anfang .weiter{margin-top:28px;font-size:16px;font-weight:600}
+.weiter::after{content:'';display:block;width:2px;height:44px;margin-top:12px;background:var(--mint)}
+.auftakt>div{width:calc(var(--feld) - 40px);color:var(--text)}
+.auftakt h2{font-size:clamp(34px,3.7vw,56px);line-height:1.02;margin-bottom:16px}
+.auftakt p{font-size:19px;line-height:1.5}
+.karteikarte{width:calc(var(--feld) - 28px);background:var(--feldfarbe);border:1px solid var(--linie);padding:28px 30px 24px}
+.karteikarte h2{font-size:clamp(28px,2.4vw,36px);line-height:1.06;margin-bottom:14px}
+.vorsicht{margin-top:16px;padding-top:14px;border-top:1px solid var(--linie);font-size:15px;line-height:1.5}
+.gruppen{list-style:none;margin:14px -10px 0}
+.gruppen button{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;text-align:left;line-height:1.3;color:var(--text);font-size:16px}
+.gruppen button:hover{background:var(--heller)}
+.gruppen button[aria-pressed=true]{background:var(--heller);box-shadow:inset 0 0 0 2px var(--mint)}
+.gruppen i{width:14px;height:14px;border-radius:50%}
+.gruppen b{font-variant-numeric:tabular-nums}
+.versuch{margin-top:12px;color:var(--text)}
+.reihe{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.versuch-text{min-height:1.5em;margin-top:10px;font-size:16px;color:var(--text)}
+#schluss .karteikarte>*+*{margin-top:16px}
+
+/* Suche */
+.suche{position:relative}
+.suche label{display:block;font-size:15px;font-weight:600;color:var(--text);margin-bottom:5px}
+.suche input{width:100%;height:48px;padding:0 14px;background:var(--nacht);border:2px solid var(--mint);border-radius:0;font-size:16px;color:var(--text);appearance:none}
+.suche input::placeholder{color:#93A9BB;opacity:1}
+.suche ul{position:absolute;z-index:8;left:0;right:0;top:100%;margin-top:-2px;max-height:min(310px,42dvh);overflow:auto;touch-action:pan-y;overscroll-behavior:contain;list-style:none;background:var(--nacht);border:2px solid var(--mint)}
+.suche li{padding:9px 14px;cursor:pointer;line-height:1.3}
+.suche li b{display:block;color:var(--text);font-weight:600}
+.suche li span{font-size:14px}
+.suche li[aria-selected=true],.suche li:hover{background:var(--heller)}
+.suche li.nichts{cursor:default;background:none}
+
+/* Erkunden: festes Vollbild */
+.karte-offen,.karte-offen body{overflow:hidden;overscroll-behavior:none}
+#erkunden{position:fixed;inset:0;height:100vh;height:100dvh;z-index:15;overflow:hidden;background:var(--nacht);touch-action:none}
+#karte{position:absolute;top:0;left:0;width:100%;height:100vh;height:100lvh;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#karte.zieht{cursor:grabbing}
+#karte:focus-visible{outline-offset:-4px}
+.oben{position:absolute;top:0;left:0;right:0;z-index:4;justify-content:space-between;gap:8px}
+.werkzeug{display:flex;gap:8px}
+#blatt{position:absolute;z-index:3;left:0;top:var(--kopf);bottom:0;width:var(--feld);display:flex;flex-direction:column;background:var(--feldfarbe);border-right:1px solid var(--linie);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#erkunden:not(.da) #blatt{transform:translateX(-100%)}
+#griff{display:none}
+#blatt-inhalt{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:22px 28px 32px max(28px,env(safe-area-inset-left));scrollbar-color:#4B6C8A transparent;scrollbar-width:thin}
+#blatt-inhalt h2{font-size:34px;line-height:1.05;margin-bottom:14px}
+#meldung:not(:empty),#zu-wenig{margin-top:12px;padding:10px 14px;background:var(--heller);color:var(--text);font-size:15px;line-height:1.45}
+#link-feld{width:100%;height:44px;margin-top:12px;padding:0 12px;border:1px solid var(--linie);background:var(--nacht);font-size:16px}
+.seiten{display:grid;gap:10px;margin-top:18px}
+.seite{position:relative}
+.seite-kopf{display:block;width:100%;padding-right:44px;text-align:left;line-height:1.3;user-select:text;-webkit-user-select:text}
+.ort-name{display:block;color:var(--text);font-stretch:80%;font-weight:800;font-size:24px;line-height:1.15}
+/* Stuecke aus trennbar() in dom.js */
+.ort-name span{-webkit-hyphens:none;hyphens:none}
+.vergleich .ort-name span{display:inline-block;max-width:100%;-webkit-hyphens:auto;hyphens:auto}
+.vergleich .ort-name .fuge{-webkit-hyphens:manual;hyphens:manual}
+.zeit-name{font-size:15px;color:var(--leise)}
+.buchstabe{display:none}
+.ort-weg{position:absolute;right:0;top:-6px;width:44px;height:44px;font-size:24px;line-height:1;color:var(--text)}
+.ort-weg:hover{background:var(--heller)}
+.gross{display:block;color:var(--text);font-size:52px;line-height:1.08;font-stretch:80%;font-weight:800;letter-spacing:-.01em}
+.ergebnis{line-height:1.4}
+.hinweis:not(:empty){margin-top:4px;font-size:15px;color:var(--warm)}
+.vergleich .seiten{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vergleich .seite{padding:12px 12px 14px;border:2px solid var(--linie)}
+.vergleich .seite.aktiv{border-color:var(--text)}
+.vergleich .seite-kopf{padding-right:34px}
+.vergleich .ort-weg{right:0;top:0}
+.vergleich .buchstabe{display:grid;place-items:center;width:28px;height:28px;margin-bottom:8px;color:var(--nacht);font-weight:800;background:var(--a)}
+.vergleich .b .buchstabe{background:var(--b)}
+.vergleich .ort-name{margin-right:-34px;font-size:20px} /* steht unter dem x, darf die ganze Karte nutzen */
+.vergleich .gross{font-size:38px}
+.vergleich .ergebnis{font-size:15px}
+#warnung{display:grid;gap:8px;margin-top:14px;font-size:15px;line-height:1.45}
+#warnung:empty{display:none}
+#warnung p:first-child{color:var(--text);font-weight:600;font-size:17px}
+#auswahl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+#chips{display:contents}
+.chip{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:4px 12px;background:var(--mint);color:var(--ink);font-size:15px;font-weight:600;text-align:left;line-height:1.25}
+.chip span{font-size:20px;line-height:1}
+.chip:hover{background:var(--warm)}
+.textknopf{min-height:44px;color:var(--text);font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:var(--mint);text-decoration-thickness:2px;text-underline-offset:4px}
+
+.karten-knoepfe{position:absolute;z-index:2;right:max(16px,env(safe-area-inset-right));top:calc(var(--kopf) + 16px);display:grid;gap:4px}
+.karten-knoepfe button,#mehrere{background:var(--feldfarbe);color:var(--text);border:1px solid #4B6C8A}
+.karten-knoepfe button{display:grid;place-items:center;width:44px;height:44px;font-size:24px;font-weight:600;line-height:1}
+.karten-knoepfe button:hover,#mehrere:hover{background:var(--heller)}
+#mehrere{position:absolute;z-index:2;left:calc(var(--feld) + 16px);top:calc(var(--kopf) + 16px);display:flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;font-size:15px;font-weight:600}
+#mehrere i{width:16px;height:16px;border:2px solid currentColor}
+#mehrere[aria-pressed=true]{border-color:var(--mint)}
+#mehrere[aria-pressed=true] i{background:var(--mint);border-color:var(--mint)}
+.legenden-feld{position:absolute;z-index:2;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));padding:8px 12px;background:rgba(4,25,47,.86);color:var(--text);font-size:14px;line-height:1.4;pointer-events:none}
+#karte-stand,#legende-titel{font-weight:600}
+#legende{display:flex;gap:2px;margin-top:5px;list-style:none;font-size:13px;font-variant-numeric:tabular-nums}
+#legende li{min-width:42px}
+#legende i{display:block;height:9px;margin-bottom:2px}
+
+.diagramm{margin-top:26px;padding-top:20px;border-top:1px solid var(--linie)}
+#diagramme{margin-top:22px}
+#diagramme .vergleich-legende+.diagramm{margin-top:0}
+.diagramm h3{font-size:22px;line-height:1.15;margin-bottom:8px}
+.anmerkung,.lesehilfe,#notizen p,#getoetet p{font-size:15px;line-height:1.5}
+.anmerkung{margin-top:10px}
+#notizen p+p{margin-top:10px}
+#getoetet ul{display:flex;gap:32px;list-style:none;margin-bottom:8px}
+#getoetet b{display:block;color:var(--text);font-size:34px;line-height:1.1;font-stretch:80%;font-weight:800}
+#getoetet a{display:inline-block;padding:4px 0}
+#quellen{margin-top:24px}
+.lesehilfe{margin:-2px 0 8px}
+.lesehilfe.schwer::before{content:'';display:inline-block;width:12px;height:12px;margin-right:7px;background:var(--schwer);vertical-align:-1px}
+.saeulen{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:158px;gap:2px;--stab:114px}
+#jahre{height:176px;--stab:132px}
+.saeule{display:grid;grid-template-rows:20px var(--stab) 24px;min-width:0;height:100%;text-align:center;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+.saeule:hover{background:var(--heller)}
+.saeule em{font-style:normal;color:var(--text)}
+.staebe{display:flex;height:var(--stab);align-items:flex-end;justify-content:center;gap:2px;padding:0 3px;border-bottom:1px solid #4B6C8A}
+.staebe i{flex:1;max-width:44px;background:var(--a);border-radius:3px 3px 0 0;transition:height .35s}
+.staebe i.b{display:none;background:var(--b)}
+.vergleich .staebe i.b{display:block}
+.saeule .achse{line-height:24px;color:var(--leise);white-space:nowrap}
+.saeule[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--mint)}
+.saeule[aria-pressed=true] .achse{color:var(--text);font-weight:800}
+.saeule[data-aus] i,.staebe i[data-aus]{opacity:.3}
+i[data-wenig]{background:#4B6C8A!important;opacity:.7}
+.balken{display:grid;grid-template-columns:1fr auto;gap:0 12px;width:calc(100% + 16px);margin:0 -8px;padding:7px 8px 10px;text-align:left;line-height:1.35}
+.balken:hover{background:var(--heller)}
+.balken .name{color:var(--text);font-weight:500}
+.balken[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--mint)}
+.balken[aria-pressed=true] .name{font-weight:800}
+.balken .wert{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.balken b{color:var(--text);font-weight:700}
+.bahn{grid-column:1/-1;display:flex;gap:2px;height:14px;margin-top:5px;background:var(--heller)}
+.bahn i{display:block;height:100%;background:var(--a);transition:width .35s}
+.bahn i.schwer,.ist-schwer .bahn.a i:first-child{background:var(--schwer)}
+.bahn.b{display:none}
+.vergleich .bahn{height:9px}
+.vergleich .bahn.b{display:flex;margin-top:2px}
+.bahn.b i{background:var(--b)}
+.vergleich .ist-schwer .bahn.a i:first-child{background:var(--a)}
+.balken[data-aus] .bahn{opacity:.4}
+.vergleich .nur-einzeln{display:none}
+.vergleich-legende{display:none;font-size:15px;margin-bottom:20px;color:var(--text);font-weight:600}
+.vergleich .vergleich-legende{display:block}
+.vergleich-legende span{display:block;font-weight:400;color:var(--leise)}
+.vergleich-legende i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:var(--a)}
+.vergleich-legende .fb{background:var(--b);margin-left:12px}
+#tipp{position:fixed;z-index:30;pointer-events:none;max-width:min(280px,calc(100vw - 16px));padding:8px 12px;background:var(--warm);color:var(--ink);font-size:15px;line-height:1.4}
+#tipp b,#tipp span{display:block}
+
+dialog{touch-action:auto;margin:auto;width:min(860px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:22px;border:1px solid #4B6C8A;background:var(--feldfarbe);color:var(--leise);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(4,25,47,.78)}
+dialog section+section{margin-top:28px}
+dialog h2{font-size:28px;line-height:1.1;margin-bottom:12px}
+.bild-kopf{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.bild-kopf h2{margin:0}
+.bild-formate{display:flex;gap:6px;margin:0 0 16px}
+.bild-formate button{flex:1;max-width:160px;min-height:48px;padding:5px 8px;border:1px solid #4B6C8A;color:var(--text);font-weight:600;line-height:1.25}
+.bild-formate span{display:block;font-size:13px;font-weight:400}
+.bild-formate button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.bild-vorschau canvas{display:block;max-width:100%;max-height:54dvh;margin:0 auto;border:1px solid var(--linie)}
+.bild-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px;font-size:15px}
+
+footer{position:relative;z-index:1;background:var(--feldfarbe);border-top:1px solid var(--linie);padding:52px 0 max(44px,env(safe-area-inset-bottom));font-size:16px}
+footer .breit{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px}
+footer h2{font-size:30px;line-height:1.1;margin-bottom:14px}
+footer ul,dialog ul{padding-left:18px}
+footer li+li,footer p+p,dialog li+li,dialog section p+p{margin-top:8px}
+.absender{grid-column:1/-1;padding-top:22px;border-top:1px solid var(--linie)}
+.absender a{display:inline-block;padding:6px 0}
+
+@media (max-width:1080px){.lang{display:none}}
+@media (min-width:820px) and (max-width:1080px){.vergleich .ort-name{font-size:17px}}
+@media (max-width:960px){#kapitel-nav{display:none}header{justify-content:space-between}}
+
+/* Telefon hochkant: Text unter der Karte. Gleiche Bedingung wie "neben" in dom.js */
+@media not all and (min-width:820px){@media not all and (orientation:landscape) and (max-height:500px){
+  :root{--kopf:56px}
+  .breit{padding:0 20px}
+  header,.oben{padding:0 12px 0 16px}
+  .oben{padding-left:8px;padding-right:8px;gap:6px}
+  .marke{font-size:16px;gap:8px}
+  .oben .knopf{padding:4px 11px}
+  .oben .knopf svg{margin:0 -4px 0 -4px}
+  .werkzeug{gap:6px}
+  .schritt{min-height:0;padding:40vh 10px 36vh;align-items:flex-start}
+  .anfang{align-items:flex-end;min-height:100vh;min-height:100svh;padding:0 20px 22px}
+  .anfang>div,.auftakt>div,.karteikarte{width:100%}
+  .anfang h1{font-size:clamp(42px,14vw,58px);margin-bottom:12px}
+  .anfang p,.auftakt p{font-size:17px}
+  .anfang .weiter{margin-top:12px}.weiter::after{height:20px;margin-top:6px}
+    .auftakt>div{padding:6px 10px;background:rgba(4,25,47,.8);box-shadow:0 0 26px 22px rgba(4,25,47,.8)}
+  .auftakt h2{font-size:32px;margin-bottom:8px}
+  .karteikarte{padding:0;background:none;border:0;pointer-events:none!important}
+  .teil,#schluss .karteikarte{padding:18px 18px 16px;background:var(--feldfarbe);border:1px solid var(--linie);pointer-events:auto!important}
+  .teil+.teil{margin-top:76vh}
+  .teil .versuch{margin-top:0}
+  .teil>.vorsicht:first-child{margin-top:0;padding-top:0;border:0}
+  .teil .gruppen{margin-top:-4px}
+  .karteikarte h2{font-size:25px;margin-bottom:10px}
+  .karteikarte p{font-size:16px;line-height:1.45}
+  .karteikarte .vorsicht{font-size:15px;margin-top:12px;padding-top:10px}
+  .reihe .knopf{padding:8px 12px}
+  .gruppen{margin-top:8px}
+  #buehne-legende{left:16px;right:64px;top:68px;bottom:auto;font-size:14px;line-height:1.3}
+  #pause{right:8px;top:58px}
+  #buehne[data-bild=platz]~#buehne-legende::before{inset:-20px -64px -30px -16px;box-shadow:none;background:linear-gradient(var(--nacht) 70%,transparent)}
+  #buehne[data-bild=platz]~#pause::before{content:none}
+  #tor{padding:0 10px;align-items:flex-end;padding-bottom:20vh}#tor .knopf{width:100%}
+  #blatt{left:0;right:0;top:auto;bottom:0;width:auto;height:var(--blatt,50dvh);padding-bottom:env(safe-area-inset-bottom);border:0;border-top:1px solid #4B6C8A;border-radius:14px 14px 0 0;transition:height .28s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1)}
+  .zieht #blatt{transition:none}
+  #erkunden:not(.da) #blatt{transform:translateY(100%)}
+  #griff{display:block;flex:none;width:100%;min-height:64px;padding:8px 18px 6px;text-align:left;color:var(--text);font-size:16px;font-weight:700;line-height:1.3;touch-action:none;user-select:none;-webkit-user-select:none}
+  #griff i{display:block;width:44px;height:5px;margin:0 auto 9px;border-radius:3px;background:#6E8CA6}
+  #griff span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #blatt-inhalt{padding:4px 18px 28px}
+  #blatt-inhalt h2{font-size:27px;margin-bottom:10px}
+  .gross{font-size:44px}
+  .vergleich .seiten{gap:8px}
+  .vergleich .gross{font-size:32px}
+  #mehrere{left:10px;top:calc(var(--kopf) + 10px)}
+  .karten-knoepfe{right:10px;top:calc(var(--kopf) + 10px)}
+  .legenden-feld{left:0;right:0;bottom:var(--blatt,50dvh);padding:4px 12px 6px;font-size:13px;background:rgba(4,25,47,.8);transition:bottom .28s cubic-bezier(.2,.7,.2,1)}
+  .zieht .legenden-feld{transition:none}
+  #legende{margin-top:2px}
+  #legende li{flex:1;min-width:0}
+  .saeule{font-size:12px}
+  dialog{padding:16px}
+  .bild-kopf h2{font-size:24px}
+  .bild-vorschau canvas{max-height:50dvh}
+  .bild-fuss .knopf{width:100%}
+  footer .breit{grid-template-columns:minmax(0,1fr)}
+}}
+/* Niedrige Fenster: kompakter, damit Text und Zeichnung an einem Haltepunkt zusammen Platz haben */
+@media (min-width:820px) and (min-height:501px) and (max-height:700px),(min-width:820px) and (max-width:1100px) and (min-height:501px) and (max-height:800px){.karteikarte{padding:16px 26px 12px}.karteikarte h2{font-size:28px;margin-bottom:10px}.karteikarte p{line-height:1.4}.vorsicht{margin-top:10px;padding-top:10px}.gruppen{margin-top:8px}}
+@media (max-width:819px) and (max-height:640px) and (orientation:portrait){.teil{padding:12px 16px 10px}.karteikarte h2{font-size:23px;margin-bottom:7px}.karteikarte p{font-size:15px;line-height:1.38}.karteikarte .vorsicht{font-size:14px;margin-top:7px;padding-top:7px}.gruppen button{padding-top:3px;padding-bottom:3px}.teil:has(.versuch){padding:10px 16px 8px}.teil .versuch-text{margin-top:6px}.teil .reihe{margin-top:8px}}
+@media (max-width:389px){header{gap:8px}header .knopf.klein{padding-left:12px;padding-right:12px}.teil:has(.versuch) .knopf{padding:8px 6px;font-size:15px}.teil .reihe{gap:7px}}
+@media (max-width:349px){.teil:has(.versuch) .knopf{padding:8px 4px;font-size:14px}.vergleich .seite{padding:10px 8px}.vergleich .ort-name{font-size:17px}}
+@media (max-width:360px){.marke{font-size:14px!important;gap:6px!important}header{gap:8px;padding:0 8px 0 10px!important}header .knopf{padding:4px 8px;font-size:13px}header .marke b{font-size:13px;letter-spacing:-.01em}header .marke svg{width:17px}.oben .knopf{padding:4px 7px;font-size:14px}}
+/* Telefon quer */
+@media (orientation:landscape) and (max-height:500px){
+  :root{--kopf:48px}
+  .knopf.klein{min-height:40px}
+  .anfang{padding-top:64px;padding-bottom:12px}
+  .anfang h1{font-size:40px;margin-bottom:12px}.anfang p,.auftakt p{font-size:16px}.anfang .weiter{margin-top:10px}.weiter::after{height:16px;margin-top:6px}
+  .auftakt h2{font-size:28px}.karteikarte{padding:16px 18px}.karteikarte h2{font-size:23px;margin-bottom:8px}.karteikarte p{font-size:15px;line-height:1.4}
+  #blatt-inhalt{padding-top:12px}#blatt-inhalt h2{font-size:24px;margin-bottom:8px}
+  .saeule{font-size:10.5px}.gross{font-size:40px}.vergleich .gross{font-size:30px}.vergleich .seite{padding:10px 8px}.vergleich .ort-name{font-size:17px}#blatt-inhalt{padding-right:18px;padding-left:max(18px,env(safe-area-inset-left))}
+  .karten-knoepfe,#mehrere{top:calc(var(--kopf) + 8px)}#buehne-legende{bottom:10px;font-size:13px}#pause{top:52px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.staebe i,.bahn i,#legende i,.gruppen i,.vergleich-legende i{forced-color-adjust:none}}

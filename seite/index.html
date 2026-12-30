@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04192F">
+<meta name="format-detection" content="telephone=no">
+<title>Wo Radunfälle passieren – Berlin 2018 bis 2025</title>
+<meta name="description" content="Radunfälle in Berlin von 2018 bis 2025: eine kurze Erzählung und eine Karte zum Erkunden.">
+<link rel="icon" type="image/svg+xml" href="zeichen.svg">
+<link rel="stylesheet" href="stil.css">
+<script src="bibliothek/h3-js-4.5.0.umd.js" defer></script>
+<script type="module" src="js/start.js"></script>
+</head>
+<body>
+<header>
+  <button type="button" class="sprunglink" id="sprung-oben">Erzählung überspringen</button>
+  <a class="marke" href="https://miskatonic-analytics.com/" rel="noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1 L13.8 9.4 L22 11 L13.8 12.6 L12 22 L10.2 12.6 L2 11 L10.2 9.4 Z" fill="#FBEED0"/></svg><b>Miskatonic Analytics</b></a>
+  <nav id="kapitel-nav" aria-label="Kapitel">
+    <a href="#kapitel-beteiligte" data-springe="kapitel-beteiligte">Beteiligte</a><a href="#kapitel-orte" data-springe="kapitel-orte">Orte</a><a href="#kapitel-zufall" data-springe="kapitel-zufall">Zufall</a><a href="#kapitel-erfassung" data-springe="kapitel-erfassung">Anstieg 2025</a>
+  </nav>
+  <button type="button" class="knopf klein" id="sprung">Direkt erkunden</button>
+</header>
+
+<main>
+<div class="erzaehlung">
+  <div class="buehne-halter"><canvas id="buehne" aria-hidden="true"></canvas><p id="buehne-legende" aria-hidden="true"></p>
+    <button type="button" id="pause" aria-pressed="false" aria-label="Bewegung anhalten" title="Bewegung anhalten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="halt" d="M6 4v12M14 4v12" stroke="currentColor" stroke-width="3"/><path class="los" d="M6 3.5v13L16.5 10z" fill="currentColor"/></svg></button></div>
+  <div id="kapitel">
+    <section class="schritt anfang" id="anfang" data-bild="einer" tabindex="-1">
+      <div>
+        <h1>Wo Radunfälle passieren</h1>
+        <p id="anfang-text">Berlin, 2018 bis 2025.</p>
+        <noscript><p>Diese Seite braucht JavaScript, um Karte und Zahlen zu zeigen.</p></noscript>
+        <p class="weiter">Scroll weiter</p>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="breit">
+    <section>
+      <h2>Was die Zahlen zeigen und was nicht</h2>
+      <ul>
+        <li>Gezählt sind nur Unfälle, die die Polizei erfasst hat und bei denen jemand verletzt oder getötet wurde. Unfälle ohne Verletzte, ohne brauchbaren Ort oder ohne Meldung fehlen.</li>
+        <li>Die Anzahl ist kein Risiko. Wie viele Menschen wo Rad fahren, steht nicht in den Daten.</li>
+        <li>„Schwer“ heißt: Jemand wurde schwer verletzt oder getötet. Schwer verletzt ist, wer mindestens 24 Stunden im Krankenhaus bleibt.</li>
+        <li>Statt genauer Unfallorte zeigt die Seite Sechsecke. Ein Sechseck braucht mindestens 10 Unfälle in acht Jahren. Sonst zählen seine Unfälle nur zum nächstgrößeren.</li>
+        <li>Pedelecs zählen als Fahrräder. Andere Fahrzeuge sind Lkw über 3,5 Tonnen, Motorräder und „Sonstige“. Unter „Sonstige“ stehen wohl auch Lieferwagen, Busse, Straßenbahnen und E-Scooter; der Atlas weist sie nicht einzeln aus.</li>
+        <li>Für 2016 und 2017 enthält der Unfallatlas keine Berliner Unfälle.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Quellen</h2>
+      <p>Unfälle: © Statistische Ämter des Bundes und der Länder, Deutschland, 2024. Dieses Werk ist lizensiert unter der Datenlizenz Deutschland - Namensnennung - Version 2.0 (<a href="https://www.govdata.de/dl-de/by-2-0" rel="noreferrer">www.govdata.de/dl-de/by-2-0</a>). <a href="https://unfallatlas.statistikportal.de/" rel="noreferrer">Unfallatlas</a>, Datenjahre 2018–2025, eigene Auswertung: auf Radunfälle in Berlin gefiltert und in Sechsecken zusammengefasst.</p>
+      <p>Karte und Ortsnamen: Geoportal Berlin, <a href="https://www.govdata.de/dl-de/zero-2-0" rel="noreferrer">Datenlizenz Deutschland – Zero – Version 2.0</a>, vereinfacht.</p>
+      <p>Amtliche Gesamtzahlen und Getötete: Amt für Statistik Berlin-Brandenburg, Berichte H I 2 für <a href="https://download.statistik-berlin-brandenburg.de/863112f8c98894d5/3cb32e6c9f2f/SB_H01-02-00_2024j01_BE.pdf" rel="noreferrer">2024</a> und <a href="https://download.statistik-berlin-brandenburg.de/eaa91d722426712b/529975472ed3/SB_H01-02-00_2025j01_BE.pdf" rel="noreferrer">2025</a>, <a href="https://www.statistik-berlin-brandenburg.de/news/2024/fahrrad/" rel="noreferrer">Radunfälle 2019 bis 2023</a>, CC BY 3.0 DE, eigene Berechnung.</p>
+      <p>Zählstellen: Senatsverwaltung für Mobilität, <a href="https://www.berlin.de/sen/uvk/verkehr/verkehrsplanung/radverkehr/weitere-radinfrastruktur/zaehlstellen-und-fahrradbarometer/" rel="noreferrer">Radzählstellen</a>, Datenlizenz Deutschland – Zero – Version 2.0, eigene Auswertung.</p>
+      <p>Stand der Seite: Dezember 2026.</p>
+    </section>
+    <p class="absender">Eine Seite von Miskatonic Analytics. <a href="https://miskatonic-analytics.com/#contact" rel="noreferrer">Kontakt</a></p>
+  </div>
+</footer>
+
+<div id="erkunden" role="dialog" aria-modal="true" aria-labelledby="t-erkunden" tabindex="-1" data-blatt="halb" hidden>
+  <canvas id="karte" tabindex="0" role="application" aria-roledescription="Karte" aria-label="Karte der Radunfälle in Berlin. Pfeiltasten bewegen zwischen den Gebieten, Eingabetaste wählt aus, Plus und Minus ändern den Maßstab."></canvas>
+  <div class="oben">
+    <button type="button" class="knopf still klein" id="zurueck"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12.5 3.5 6 10l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Zurück<span class="lang"> zur Erzählung</span></span></button>
+    <div class="werkzeug">
+      <button type="button" class="knopf klein" id="vergleichen"><span>Vergleichen</span></button>
+      <button type="button" class="knopf still klein" id="link"><span>Link</span></button>
+      <button type="button" class="knopf still klein" id="bild-auf"><span>Bild</span></button>
+    </div>
+  </div>
+  <button type="button" id="mehrere" aria-pressed="false"><i aria-hidden="true"></i>Mehrere wählen</button>
+  <div class="karten-knoepfe"><button type="button" id="plus" aria-label="Vergrößern">+</button><button type="button" id="minus" aria-label="Verkleinern">−</button><button type="button" id="alles" aria-label="Ganz Berlin zeigen"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <div class="legenden-feld"><p id="karte-stand" hidden></p><p id="legende-titel"></p><ul id="legende"></ul></div>
+  <div id="blatt">
+    <button type="button" id="griff" aria-controls="blatt-inhalt" aria-expanded="true"><i aria-hidden="true"></i><span></span></button>
+    <div id="blatt-inhalt">
+      <h2 id="t-erkunden">Erkunde deinen Kiez</h2>
+      <div id="such-platz"></div>
+      <p id="meldung" role="status"></p>
+      <input id="link-feld" type="text" readonly hidden aria-label="Link zu dieser Ansicht">
+      <div class="seiten">
+        <div class="seite a" id="seite-a">
+          <button type="button" class="seite-kopf"><span class="buchstabe">A</span><b class="ort-name"></b><span class="zeit-name"></span></button><button type="button" class="ort-weg" aria-label="Ort entfernen" hidden>×</button>
+          <p class="ergebnis"><strong class="gross"></strong> <span class="dazu"></span></p><p class="hinweis"></p>
+        </div>
+        <div class="seite b" id="seite-b" hidden>
+          <button type="button" class="seite-kopf"><span class="buchstabe">B</span><b class="ort-name"></b><span class="zeit-name"></span></button><button type="button" class="ort-weg" aria-label="Ort B entfernen" hidden>×</button>
+          <p class="ergebnis"><strong class="gross"></strong> <span class="dazu"></span></p><p class="hinweis"></p>
+        </div>
+      </div>
+      <div id="warnung"></div>
+      <div id="auswahl" hidden><div id="chips" role="group" aria-label="Aktive Auswahl"></div><button type="button" class="textknopf" id="zuruecksetzen" hidden>Alles zurücksetzen</button></div>
+      <p id="zu-wenig" hidden></p>
+      <div id="diagramme">
+        <p class="vergleich-legende"><i class="fa"></i>A <i class="fb"></i>B <span>Die Diagramme zeigen Anteile je Seite, nur die Jahre zeigen Anzahlen.</span></p>
+        <section class="diagramm" id="d-jahre"><h3>Jahre</h3><p class="lesehilfe" id="jahre-hilfe"></p>
+          <div id="jahre" class="saeulen" role="group" aria-label="Radunfälle je Jahr"></div>
+          <p class="anmerkung">2025 ist vollständiger erfasst als 2019 bis 2024. 2020 und 2021 waren Pandemiejahre.</p><p class="hinweis" id="jahre-klein"></p></section>
+        <section class="diagramm"><h3>Uhrzeit</h3><div id="uhr" class="saeulen" role="group" aria-label="Radunfälle nach Uhrzeit"></div><p class="hinweis" id="uhr-klein"></p></section>
+        <section class="diagramm" id="d-tage"><h3>Wochentag</h3><div id="tage" class="saeulen" role="group" aria-label="Radunfälle nach Wochentag"></div><p class="hinweis" id="tage-klein"></p><p class="anmerkung" id="tage-grund"></p></section>
+        <section class="diagramm" id="d-wer"><h3>Wer beteiligt war</h3><p class="lesehilfe schwer nur-einzeln">schwer verletzt oder getötet</p>
+          <div id="wer" role="group" aria-label="Radunfälle nach Beteiligten"></div>
+          <p class="anmerkung">Beteiligt heißt nicht verursacht. „Nur Fahrräder“ heißt nicht „selbst gestürzt“.</p><p class="hinweis" id="wer-klein"></p></section>
+        <section class="diagramm" id="d-schwere"><h3>Wie schwer</h3><div id="schwere" role="group" aria-label="Radunfälle nach Schwere"></div><p class="hinweis" id="schwere-klein"></p></section>
+        <p id="nur-gesamt" class="anmerkung" hidden>Einzelne Jahre gibt es nur für Bezirke und ganz Berlin.</p>
+      </div>
+      <section class="diagramm"><h3>Zur Karte</h3><p id="legende-text" class="anmerkung"></p></section>
+      <section class="diagramm" id="getoetet"></section>
+      <section class="diagramm" id="notizen"><h3>Zur Einordnung</h3></section>
+      <button type="button" class="knopf still" id="quellen">Quellen und Hinweise</button>
+    </div>
+  </div>
+</div>
+<dialog id="bild-dialog" aria-labelledby="t-bild"></dialog>
+<dialog id="quellen-dialog" aria-label="Quellen und Hinweise"></dialog>
+<div id="tipp" hidden></div>
+<p id="sag" class="nur-vorlesen" role="status"></p>
+</body>
+</html>
